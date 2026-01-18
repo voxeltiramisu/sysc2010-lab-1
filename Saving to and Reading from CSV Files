@@ -1,0 +1,31 @@
+import pandas as pd 
+import numpy as np
+import matplotlib.pyplot as plt
+
+
+
+
+
+x = np.arange(0, 120 * 60, 60)
+y = 36.0 + np.random.uniform(-0.5, 0.5, 120)
+
+for t, temp in zip(x, y):
+    print(f"Time (s): {t}, Temperature (°C): {temp:.2f}")
+
+
+data = {'time(s)': x, 'temperature(Celcius)' : y }
+df = pd.DataFrame(data)
+df.to_csv('temperature_data.csv')
+
+df = pd.read_csv('temperature_data.csv')
+df = df.iloc[41:81]
+
+x = df['time(s)']
+y = df['temperature(Celcius)']
+
+
+plt.plot(x, y)
+plt.xlabel("time(s)")
+plt.ylabel("temperature(Celcius)")
+plt.show()
+
