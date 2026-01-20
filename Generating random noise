@@ -3,13 +3,21 @@ import numpy as np
 import matplotlib.pyplot as plt
 
 
+
 x= np.array(range(0,500))
-y = np.random.randn(500)
-
-print (y) 
 
 
-plt.plot(x/500,y)
+y = np.array(range(0,500))
+
+y = np.sin(y*10*2*np.pi/500)
+z = np.random.randn(500) * 0.25 + y
+
+
+
+
+plt.plot(x/500, y, label='clean' )
+plt.plot(x/500, z,label='noisy' )
 plt.xlabel("time(s)")
 plt.ylabel("Amplitude")
+plt.legend
 plt.show()

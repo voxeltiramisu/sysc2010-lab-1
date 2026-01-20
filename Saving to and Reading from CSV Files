@@ -15,9 +15,9 @@ for t, temp in zip(x, y):
 
 data = {'time(s)': x, 'temperature(Celcius)' : y }
 df = pd.DataFrame(data)
-df.to_csv('temperature_data.csv')
+df.to_csv('sensor_readings.csv')
 
-df = pd.read_csv('temperature_data.csv')
+df = pd.read_csv('sensor_readings.csv')
 df = df.iloc[41:81]
 
 x = df['time(s)']
